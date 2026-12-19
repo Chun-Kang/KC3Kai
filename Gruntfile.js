@@ -80,6 +80,7 @@ module.exports = function(grunt) {
 					'library/modules/**/*.js',
 					'library/workers/*.js',
 					'pages/**/*',
+					'service-worker.js',
 					'!pages/devtools/themes/default/**',
 					'!pages/strategy/tabs/**/*.js',
 					'!pages/strategy/tabs/_tpl/**',
@@ -239,7 +240,7 @@ module.exports = function(grunt) {
 				options: {
 					fields: {
 						"name": "KanColle Command Center 改",
-						"browser_action": {
+						"action": {
 							"default_icon": "assets/img/logo/19.png",
 							"default_popup": "pages/popup/index.html"
 						}
@@ -344,6 +345,7 @@ module.exports = function(grunt) {
 		},
 		qunit: {
 			options: {
+				timeout: 60000,
 				puppeteer: {
 					// some tests load JSON files of the source tree;
 					// these args replace the task defaults, so keep its CI flag:
@@ -412,7 +414,8 @@ module.exports = function(grunt) {
 				sourceMap: true,
 				presets: ['babel-preset-es2015']
 			},
-			testenv: {
+			build: { files: [{ expand: true, cwd: 'build/tmp/', src: ['assets/js/global.js', 'library/**/*.js', 'pages/**/*.js'], dest: 'build/tmp/' }] },
+		testenv: {
 				files: [
 					{  
 						expand: true,
@@ -470,7 +473,7 @@ module.exports = function(grunt) {
 		};
 		// Keep the first of the paths that become the same file
 		const releasePaths = (paths) => [...new Set(paths.map(releasePath))];
-		manifest.background.scripts = releasePaths(manifest.background.scripts);
+		if (manifest.background.scripts) manifest.background.scripts = releasePaths(manifest.background.scripts);
 		manifest.content_scripts.forEach((script) => {
 			script.js = releasePaths(script.js);
 		});
@@ -488,10 +491,15 @@ module.exports = function(grunt) {
 		grunt.file.write(file, JSON.stringify(manifest, null, '\t'));
 	});
 	
+	grunt.registerTask('compile_vue_templates', function() {
+		require('child_process').execFileSync(process.execPath, ['scripts/compile-vue-templates.js', 'build/tmp'], { stdio: 'inherit' });
+	});
+
 	grunt.registerTask('local', [
 		'clean:tmp',
 		'clean:release',
 		'copy:tmpsrc',
+		'compile_vue_templates',
 		'copy:statics',
 		'jshint:build',
 		'cssmin',
@@ -515,12 +523,14 @@ module.exports = function(grunt) {
 		'clean:tmp',
 		'clean:release',
 		'copy:tmpsrc',
+		'compile_vue_templates',
 		'copy:statics',
 		'copy:seasonal',
 		'removelogging',
 		'string-replace:devtooltitle',
 		'jshint:build',
 		'cssmin',
+		'babel:build',
 		'uglify',
 		'string-replace:allhtml',
 		'htmlmin',

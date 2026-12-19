@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  /* global Vue, KC3Settings, KC3SettingsData, KC3SettingsSearch, IntersectionObserver, cancelAnimationFrame, performance, getComputedStyle */
+  /* global Vue, KC3VueTemplates, KC3Settings, KC3SettingsData, KC3SettingsSearch, IntersectionObserver, cancelAnimationFrame, performance, getComputedStyle */
 
   ConfigManager.load();
   KC3Meta.init("../../data/");
@@ -265,11 +265,10 @@
   const componentNames = Object.keys(KC3Settings.components);
 
   Promise.all([
-    fetch("settings.html").then((response) => response.text()),
     fetch("../../data/settings.json").then((response) => response.json()),
     ...componentNames.map((name) => KC3Settings.components[name]),
-  ]).then(([template, data, ...components]) => {
-    const vueApp = Vue.createApp(Object.assign({ template }, app), { data });
+  ]).then(([data, ...components]) => {
+    const vueApp = Vue.createApp(Object.assign({ render: KC3VueTemplates.get("settings.html") }, app), { data });
     vueApp.config.globalProperties.$t = (key) => KC3Meta.term(key);
     componentNames.forEach((name, position) => vueApp.component(name, components[position]));
     vueApp.mount("#app");

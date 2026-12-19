@@ -1,4 +1,4 @@
-/* global Vue */
+/* global Vue, KC3VueTemplates */
 /* exported KC3Strategy2 */
 
 // The namespace is a top-level `var`, and each helper file sets its member at its
@@ -12,7 +12,5 @@ KC3Strategy2.pages = {};
 
 KC3Strategy2.loadComponent = (url, options) =>
   Vue.defineAsyncComponent(() =>
-    fetch(url)
-      .then((response) => response.text())
-      .then((template) => Object.assign({}, options, { template }))
+    Promise.resolve(Object.assign({}, options, { render: KC3VueTemplates.get(url) }))
   );

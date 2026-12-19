@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  /* global Vue, markdown, KC3ReleaseFeed */
+  /* global Vue, KC3VueTemplates, markdown, KC3ReleaseFeed */
   _gaq.push(["_trackPageview"]);
 
   ConfigManager.load();
@@ -83,11 +83,7 @@
     },
   };
 
-  fetch("update.html")
-    .then((response) => response.text())
-    .then((template) => {
-      const vueApp = Vue.createApp(Object.assign({ template }, app));
-      vueApp.config.globalProperties.$t = (key) => KC3Meta.term(key);
-      vueApp.mount("#app");
-    });
+  const vueApp = Vue.createApp(Object.assign({ render: KC3VueTemplates.get("update.html") }, app));
+  vueApp.config.globalProperties.$t = (key) => KC3Meta.term(key);
+  vueApp.mount("#app");
 })();

@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  /* global Vue, KC3PopupStatus */
+  /* global Vue, KC3PopupStatus, KC3VueTemplates */
 
   ConfigManager.load();
   KC3Meta.init("../../data/");
@@ -159,11 +159,7 @@
     },
   };
 
-  fetch("popup.html")
-    .then((response) => response.text())
-    .then((template) => {
-      const vueApp = Vue.createApp(Object.assign({ template }, app));
-      vueApp.config.globalProperties.$t = (key) => KC3Meta.term(key);
-      vueApp.mount("#app");
-    });
+  const vueApp = Vue.createApp(Object.assign({ render: KC3VueTemplates.get("popup.html") }, app));
+  vueApp.config.globalProperties.$t = (key) => KC3Meta.term(key);
+  vueApp.mount("#app");
 })();

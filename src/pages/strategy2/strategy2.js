@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  /* global Vue, KC3Strategy2 */
+  /* global Vue, KC3VueTemplates, KC3Strategy2 */
 
   const validTabId = (tabId) =>
     Object.prototype.hasOwnProperty.call(KC3Strategy2.pages, tabId)
@@ -19,7 +19,7 @@
    * Mount the root app with its template.
    * @param {string} template - the root template from strategy2.html
    */
-  const mountApp = (template) => {
+  const mountApp = () => {
     const route = KC3Strategy2.utils.parseRoute();
     const initialTab = validTabId(route.tabId);
     if (route.tabId !== initialTab || !window.location.hash) {
@@ -28,7 +28,7 @@
     updateTitle(initialTab);
 
     const app = Vue.createApp({
-      template,
+      render: KC3VueTemplates.get("strategy2.html"),
       data: () => ({
         masterAvailable: KC3Master.available,
         currentTab: initialTab,
@@ -153,8 +153,6 @@
       $("body").addClass("menu_top");
     }
 
-    fetch("strategy2.html")
-      .then((response) => response.text())
-      .then(mountApp);
+    mountApp();
   });
 })();

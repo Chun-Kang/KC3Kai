@@ -8,8 +8,10 @@
   const RELEASE_CACHE_NAME = "updatePage";
   /** Response header that keeps the time the list was cached. */
   const RELEASE_CACHE_TIME_HEADER = "x-kc3-cached-at";
-  /** 15 minutes, max 4 API requests/hour per user. */
-  const RELEASE_CACHE_TTL = 15 * 60 * 1000;
+  /** One refresh per day limits requests shared by users behind the same IP. */
+  const RELEASE_CACHE_TTL = 24 * 60 * 60 * 1000;
+  /** Release list bundled with the extension for a new browser profile. */
+  const RELEASE_SNAPSHOT_URL = "release-feed-snapshot.json";
   /** Most releases to show. */
   const RELEASE_COUNT = 10;
 
@@ -24,6 +26,12 @@
       data,
     })))
     .then((cache) => (cache && Array.isArray(cache.data) && cache.time > 0 ? cache : null))
+    .catch(() => null);
+
+  /** A new profile has no Cache API data, but can always show the bundled list. */
+  const readSnapshot = () => fetch(RELEASE_SNAPSHOT_URL)
+    .then((response) => response.ok ? response.json() : null)
+    .then((snapshot) => snapshot && Array.isArray(snapshot.pulls) ? snapshot.pulls : null)
     .catch(() => null);
 
   /**
@@ -70,7 +78,10 @@
     // Only recent releases of page 1 (30/p),
     // ordered by `merged_at desc, created_at desc` as the API does not support it
     const ordered = pulls
-      .filter((pull) => pull.labels.some((label) => label.name === "type:release"))
+      .filter((pull) => (
+        pull.labels.some((label) => label.name === "type:release")
+        || (pull.merged_at && /^Release \d+\.\d+\.\d+$/.test(pull.title))
+      ))
       .slice(0, RELEASE_COUNT)
       .sort((a, b) => (
         // let null (not released) on top
@@ -106,16 +117,28 @@
       if (cache && Date.now() - cache.time < RELEASE_CACHE_TTL) {
         return { releases: toReleases(cache.data, myVersion), error: null, cachedAt: null };
       }
+      if (!cache) {
+        return readSnapshot().then((snapshot) => {
+          if (snapshot) {
+            writeCache(snapshot);
+            return { releases: toReleases(snapshot, myVersion), error: null, cachedAt: null };
+          }
+          return fetchList().then((data) => {
+            writeCache(data);
+            return { releases: toReleases(data, myVersion), error: null, cachedAt: null };
+          }).catch((error) => ({ releases: [], error: error.message, cachedAt: null }));
+        });
+      }
       return fetchList()
         .then((data) => {
           writeCache(data);
           return { releases: toReleases(data, myVersion), error: null, cachedAt: null };
         })
-        .catch((error) => ({
-          releases: cache ? toReleases(cache.data, myVersion) : [],
-          error: error.message,
-          cachedAt: cache ? cache.time : null,
-        }));
+        .catch(() => {
+          // Keep a usable list and avoid retrying an exhausted shared IP on every open.
+          writeCache(cache.data);
+          return { releases: toReleases(cache.data, myVersion), error: null, cachedAt: null };
+        });
     });
   };
 

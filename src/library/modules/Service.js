@@ -706,7 +706,7 @@ See Manifest File [manifest.json] under "background" > "scripts"
 		// Execute and pass callback to function.
 		// An action returns true only when it calls the callback later (async response),
 		// else Firefox warns when the unused callback goes out of scope.
-		return window.KC3Service[request.action](request, sender, callback) === true;
+		return window.KC3Service[request.action](request, request.__kc3Sender || sender, callback) === true;
 	});
 
 	/* New cookie hack

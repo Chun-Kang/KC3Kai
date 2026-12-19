@@ -2,7 +2,7 @@ var KC3Strategy2 = KC3Strategy2 || {};
 
 KC3Strategy2.utils = (() => {
   "use strict";
-  /* global Vue, cancelAnimationFrame */
+  /* global Vue, KC3VueTemplates, cancelAnimationFrame */
 
   // #region ROUTING
 
@@ -199,10 +199,10 @@ KC3Strategy2.utils = (() => {
    */
   const renderHtml = (component, props) => {
     const url = component.templateUrl;
-    templates[url] = templates[url] || fetch(url).then((response) => response.text());
-    return templates[url].then((template) => {
+    templates[url] = templates[url] || Promise.resolve(KC3VueTemplates.get(url));
+    return templates[url].then((render) => {
       const element = document.createElement("div");
-      const app = Vue.createApp(Object.assign({}, component, { template }), props);
+      const app = Vue.createApp(Object.assign({}, component, { render }), props);
       app.mount(element);
       const html = element.innerHTML;
       app.unmount();

@@ -1,0 +1,383 @@
+{
+  "generatedAt": "2026-12-19T05:23:07.222Z",
+  "pulls": [
+    {
+      "number": 3460,
+      "title": "Release 35.9.2",
+      "html_url": "https://github.com/KC3Kai/KC3Kai/pull/3460",
+      "body": "### ⚓️ Fixes & Adjustments\r\n\r\n* Opera and Opera GX: the DevTools panel is available again\r\n  * 35.9.1 took these browsers for Firefox, so it hid the DevTools panel and moved the panel below the game\r\n  * To get the DevTools panel back, set the panel host to DevTools in the settings\r\n",
+      "merged_at": "2026-12-18T20:25:37Z",
+      "created_at": "2026-12-18T20:23:23Z",
+      "labels": []
+    },
+    {
+      "number": 3448,
+      "title": "Release 35.9.1",
+      "html_url": "https://github.com/KC3Kai/KC3Kai/pull/3448",
+      "body": "⚠️ Chrome webstore release no longer available. For auto updating, switch to other releases\r\n\r\n### ⚓️ Features & Enhancements\r\n\r\n* Added Firefox support ([#3456](https://github.com/KC3Kai/KC3Kai/pull/3456))\r\n  * Install `kc3kai-firefox.xpi` from the release assets\r\n  * The panel shows below the game (DMM site mode). There is no DevTools panel\r\n  * Custom sounds must use a `http(s)` URL. Firefox blocks local `file:///` files\r\n* Added panel hosts without DevTools: below the game or in a popup window ([#3446](https://github.com/KC3Kai/KC3Kai/pull/3446))\r\n* Added panel dock side and panel scale settings\r\n* New settings page ([#3457](https://github.com/KC3Kai/KC3Kai/pull/3457))\r\n* Akashi: show extra consumed items of single levels ([#3450](https://github.com/KC3Kai/KC3Kai/pull/3450))\r\n* Added icons and remodel info for the 5 new remodels\r\n* Strategy Room NEXT\r\n  * Added a Storage page\r\n  * Akashi: filter by helper ship and gear\r\n  * Gears: filter by in-game categories ([#3447](https://github.com/KC3Kai/KC3Kai/pull/3447))\r\n  * Ship compare: search and drag to reorder\r\n  * Ship List: added a ship class column\r\n  * Sortie history: added phase and debuff filters\r\n  * Arsenal history: filter by ship and gear\r\n  * Panel links open the Strategy Room version used last\r\n\r\n### ⚓️ Fixes & Adjustments\r\n\r\n* Support the new osapi game host\r\n* Faster tooltips\r\n* Hide outdated quest translations\r\n* Akashi: gears capped at +4 no longer show as improvable ([#3451](https://github.com/KC3Kai/KC3Kai/pull/3451))\r\n* Minor fixes and improvements\r\n",
+      "merged_at": "2026-12-18T19:11:24Z",
+      "created_at": "2026-12-12T22:49:23Z",
+      "labels": [
+        {
+          "name": "type:release"
+        }
+      ]
+    },
+    {
+      "number": 3436,
+      "title": "Release 35.9.0",
+      "html_url": "https://github.com/KC3Kai/KC3Kai/pull/3436",
+      "body": "⚠️ Chrome webstore release no longer available. For auto updating, switch to other releases\r\n\r\n### ⚓️ Features & Enhancements\r\n\r\n* Added **Strategy Room NEXT**, a new and faster version of the Strategy Room ([#3435](https://github.com/KC3Kai/KC3Kai/pull/3435))\r\n  * Open it from the new `NEXT` entry in the extension popup menu. The classic Strategy Room is still available\r\n  * It has all the classic tabs. Your themes and saved settings carry over\r\n* Hotkeys\r\n  * You can now change the hotkeys in the settings, or turn all hotkeys off with one switch\r\n  * Hotkeys now also work when the game screen has focus\r\n  * Tooltips on the panel buttons now show their hotkeys\r\n  * Added a hotkey for export, and the quest hotkey now cycles the quest filters\r\n* Scroll the mouse wheel over the fleet module to switch fleet views\r\n* Added a setting for the game frame rate. Changes apply immediately\r\n* Added a setting to ask for confirmation before the game restart button reloads the game\r\n* Strategy Room\r\n  * Added settings for a sticky top menu, the date and time format, and the max page width\r\n  * Ship List: filters are now grouped into cards, with new HP class, HP mod and ASW mod filters. Also added a ship type order selector and a filtered ship count. The list header stays visible when you scroll\r\n  * Locking planner: now uses the same filters as the Ship List. Added a lock icon row, a filter reset button, and ID and carry columns\r\n  * Maps and Events: new sortie log layout. The controls stay visible when you scroll. Scroll the map list with the mouse wheel\r\n  * Event Statistics: new layout for the cost display, and column headers on each map row\r\n  * Aircraft: use the arrow keys to switch the aircraft type\r\n\r\n### ⚓️ Fixes & Adjustments\r\n\r\n* Ship List, Locking, Maps, Events, Resources Ledger and Expedition History now load faster\r\n* The update page now loads the release list faster and no longer hits the GitHub limit\r\n* Fixed: an exercise could overwrite the node route of a sortie that had the same ID ([#3433](https://github.com/KC3Kai/KC3Kai/issues/3433))\r\n* Updates for maintenance: Tei remodels (ship icons, Blueprints and Ship Library pages, speed groups), quest data, visible bonuses, and the max star level for equipment improvement\r\n* Minor fixes and improvements\r\n",
+      "merged_at": "2026-12-08T21:49:21Z",
+      "created_at": "2026-12-07T13:39:01Z",
+      "labels": [
+        {
+          "name": "type:release"
+        }
+      ]
+    },
+    {
+      "number": 3432,
+      "title": "Release 35.8.2",
+      "html_url": "https://github.com/KC3Kai/KC3Kai/pull/3432",
+      "body": "⚠️ Chrome webstore release no longer available. For auto updating, switch to other releases\n\n### ⚓️ Fixes & Adjustments\n\n* Added a button to panel for quick game restarting, by only reloading sub-frame of the game page\n  * API link used by the game is known that only works within 2 hours after a fresh login; otherwise needs a full page reloading (via F5 key or browser reload button, = re-login for a new API token)\n* Added a filter to hide completed branches for Strategy Room quest flowchart ([#3430](https://github.com/KC3Kai/KC3Kai/pull/3430))\n* Minor fixes and improvements\n",
+      "merged_at": "2026-10-17T05:57:25Z",
+      "created_at": "2026-10-17T02:54:47Z",
+      "labels": [
+        {
+          "name": "type:release"
+        }
+      ]
+    },
+    {
+      "number": 3428,
+      "title": "Release 35.8.1",
+      "html_url": "https://github.com/KC3Kai/KC3Kai/pull/3428",
+      "body": "⚠️ Chrome webstore release no longer available. For auto updating, switch to other releases\r\n\r\n### ⚓️ Fixes & Adjustments\r\n\r\n* Minor fixes and improvements\r\n",
+      "merged_at": "2026-09-16T13:06:45Z",
+      "created_at": "2026-09-16T13:02:02Z",
+      "labels": [
+        {
+          "name": "type:release"
+        }
+      ]
+    },
+    {
+      "number": 3425,
+      "title": "Release 35.8.0",
+      "html_url": "https://github.com/KC3Kai/KC3Kai/pull/3425",
+      "body": "⚠️ Extension Manifest V2 has passed away, RiP\r\n\r\n### ⚓️ Features & Enhancements\r\n\r\n* Added mis-operations verifier and blocker ([#3423](https://github.com/KC3Kai/KC3Kai/pull/3423))\r\n  * Verifications will happen on sortie/expedition/etc actually requested in-game. When you decide to cancel your mis-operation on confirmation, cancelled API request will not be sent to game server, so no unexpected results will take effect.\r\n  * Set up verification settings under `Request Verifier and Blocker` section, according your own requirements case by case from time to time. Assistant tools not helpful if always something forgotten.\r\n\r\n### ⚓️ Fixes & Adjustments\r\n\r\n* Minor fixes and improvements\r\n",
+      "merged_at": "2026-08-28T09:42:13Z",
+      "created_at": "2026-08-28T04:42:50Z",
+      "labels": [
+        {
+          "name": "type:release"
+        }
+      ]
+    },
+    {
+      "number": 3422,
+      "title": "Redo2 release 35.7.5",
+      "html_url": "https://github.com/KC3Kai/KC3Kai/pull/3422",
+      "body": "",
+      "merged_at": "2026-08-18T14:42:20Z",
+      "created_at": "2026-08-18T14:37:02Z",
+      "labels": []
+    },
+    {
+      "number": 3420,
+      "title": "Redo release 35.7.5",
+      "html_url": "https://github.com/KC3Kai/KC3Kai/pull/3420",
+      "body": "",
+      "merged_at": "2026-08-18T13:37:36Z",
+      "created_at": "2026-08-18T13:29:34Z",
+      "labels": []
+    },
+    {
+      "number": 3418,
+      "title": "Release 35.7.5",
+      "html_url": "https://github.com/KC3Kai/KC3Kai/pull/3418",
+      "body": "⚠️ Extension Manifest V2 has passed away, RiP\r\n\r\n### ⚓️ Fixes & Adjustments\r\n\r\n* Optimized performance further via cache for Strategy Room pages ([#3415](https://github.com/KC3Kai/KC3Kai/pull/3415))\r\n  * Caches used by sortie history resources and several pages generating large contents, reduce their later loading time explicitly, until a manual reloading\r\n  * Updated version of database support library, which enables a new mode of backup data faster bulk importing, for both v1 and v2\r\n* Minor fixes and improvements\r\n",
+      "merged_at": "2026-08-18T13:03:58Z",
+      "created_at": "2026-08-18T12:30:27Z",
+      "labels": [
+        {
+          "name": "type:release"
+        }
+      ]
+    },
+    {
+      "number": 3414,
+      "title": "Release 35.7.4",
+      "html_url": "https://github.com/KC3Kai/KC3Kai/pull/3414",
+      "body": "⚠️ Extension Manifest V2 has passed away, RiP\r\n\r\n### ⚓️ Fixes & Adjustments\r\n\r\n* Optimized performance for Strategy Room pages ([#3412](https://github.com/KC3Kai/KC3Kai/pull/3412))\r\n  * Sortie history pages affected mainly, loading-related settings re-organized\r\n* Optimized partially for devtools panels either\r\n  * Allowed switching fleet views/info tabs/control buttons with mouse wheel\r\n* Minor fixes and improvements\r\n",
+      "merged_at": "2026-08-07T14:36:32Z",
+      "created_at": "2026-08-07T11:34:59Z",
+      "labels": [
+        {
+          "name": "type:release"
+        }
+      ]
+    },
+    {
+      "number": 3411,
+      "title": "Release 35.7.3",
+      "html_url": "https://github.com/KC3Kai/KC3Kai/pull/3411",
+      "body": "⚠️ Extension Manifest V2 has passed away, RiP\r\n\r\n### ⚓️ Fixes & Adjustments\r\n\r\n* Added event EO stuff\r\n* Added indicators of debuff sounds to event sortie history\r\n  * Only available for sorties after this update, because debuff flags not recorded previously\r\n* Removed links of exporting to discontinued deckbuilder\r\n* Minor fixes and improvements\r\n",
+      "merged_at": "2026-07-22T05:02:33Z",
+      "created_at": "2026-07-22T04:35:36Z",
+      "labels": [
+        {
+          "name": "type:release"
+        }
+      ]
+    },
+    {
+      "number": 3409,
+      "title": "Release 35.7.2",
+      "html_url": "https://github.com/KC3Kai/KC3Kai/pull/3409",
+      "body": "⚠️ Extension Manifest V2 has passed away, RiP\r\n\r\n### ⚓️ Fixes & Adjustments\r\n\r\n* Added event MO stuff\r\n* Minor fixes and improvements\r\n",
+      "merged_at": "2026-07-16T13:59:56Z",
+      "created_at": "2026-07-16T11:30:48Z",
+      "labels": [
+        {
+          "name": "type:release"
+        }
+      ]
+    },
+    {
+      "number": 3407,
+      "title": "Release 35.7.1",
+      "html_url": "https://github.com/KC3Kai/KC3Kai/pull/3407",
+      "body": "⚠️ Extension Manifest V2 has passed away, RiP\r\n\r\n### ⚓️ Fixes & Adjustments\r\n\r\n* Fixed Murasaki theme for release package\r\n* Minor fixes and improvements\r\n",
+      "merged_at": "2026-06-13T13:37:54Z",
+      "created_at": "2026-06-13T02:07:33Z",
+      "labels": [
+        {
+          "name": "type:release"
+        }
+      ]
+    },
+    {
+      "number": 3400,
+      "title": "Release 35.7.0",
+      "html_url": "https://github.com/KC3Kai/KC3Kai/pull/3400",
+      "body": "⚠️ Extension Manifest V2 has passed away, RiP\r\n\r\n### ⚓️ Features & Enhancements\r\n\r\n* Added new panel theme: `Murasaki` ([#3402](https://github.com/KC3Kai/KC3Kai/pull/3398))\r\n  * [Wiki page](https://github.com/KC3Kai/KC3Kai/wiki/Panel-Theme%3A-Murasaki) of CSS customization instructions\r\n  * _Known issue:_ Package released channel CSS broken by minified, will be fixed in next version\r\n* Added support for Homeport Supply Ship System ([#3398](https://github.com/KC3Kai/KC3Kai/pull/3398))\r\n\r\n### ⚓️ Fixes & Adjustments\r\n\r\n* Supported stuffs of new normal map 5-6\r\n* Minor fixes and improvements\r\n",
+      "merged_at": "2026-06-03T03:14:32Z",
+      "created_at": "2026-05-19T01:52:45Z",
+      "labels": [
+        {
+          "name": "type:release"
+        }
+      ]
+    },
+    {
+      "number": 3393,
+      "title": "Release 35.6.48",
+      "html_url": "https://github.com/KC3Kai/KC3Kai/pull/3393",
+      "body": "⚠️ Extension Manifest V2 has passed away, RiP\r\n\r\n### ⚓️ Fixes & Adjustments\r\n\r\n* Many fixes and minor improvements\r\n",
+      "merged_at": "2026-04-28T09:15:40Z",
+      "created_at": "2026-01-30T13:03:49Z",
+      "labels": [
+        {
+          "name": "type:release"
+        }
+      ]
+    },
+    {
+      "number": 3390,
+      "title": "Release 35.6.47",
+      "html_url": "https://github.com/KC3Kai/KC3Kai/pull/3390",
+      "body": "⚠️ Extension Manifest V2 has passed away, RiP\r\n\r\n### ⚓️ Fixes & Adjustments\r\n\r\n* Minor fixes and improvements\r\n",
+      "merged_at": "2025-12-30T15:09:32Z",
+      "created_at": "2025-12-14T14:10:06Z",
+      "labels": [
+        {
+          "name": "type:release"
+        }
+      ]
+    },
+    {
+      "number": 3386,
+      "title": "Release 35.6.46",
+      "html_url": "https://github.com/KC3Kai/KC3Kai/pull/3386",
+      "body": "⚠️ Extension Manifest V2 has passed away, RiP\r\n\r\n### ⚓️ Fixes & Adjustments\r\n\r\n* Added new setting to exclude land bases from LBAS calculations (#3381) \r\n* Fixed issues in Japanese description of partial quests, thank to quest data submission\r\n* Minor fixes and improvements\r\n",
+      "merged_at": "2025-11-27T15:20:52Z",
+      "created_at": "2025-11-26T17:08:07Z",
+      "labels": [
+        {
+          "name": "type:release"
+        }
+      ]
+    },
+    {
+      "number": 3380,
+      "title": "Release 35.6.45",
+      "html_url": "https://github.com/KC3Kai/KC3Kai/pull/3380",
+      "body": "⚠️ Extension Manifest V2 has passed away, RiP\r\n\r\n### ⚓️ Fixes & Adjustments\r\n\r\n* Updated quest data submission\r\n* Minor fixes and improvements\r\n",
+      "merged_at": "2025-11-16T13:21:54Z",
+      "created_at": "2025-11-16T11:41:21Z",
+      "labels": [
+        {
+          "name": "type:release"
+        }
+      ]
+    },
+    {
+      "number": 3376,
+      "title": "Release 35.6.44",
+      "html_url": "https://github.com/KC3Kai/KC3Kai/pull/3376",
+      "body": "⚠️ Extension Manifest V2 has passed away, RiP\r\n\r\n### ⚓️ Fixes & Adjustments\r\n\r\n* Updated event stuff\r\n* Added quest data submission to [KCRDB](https://kcrdb.hitomaru.dev/docs) hosted by @HitomaruKonpaku\r\n  * In order to collect quest raw texts to help translation works out. It's public, no private info included.\r\n  * Please enable it in settings if you would like to help out.\r\n* Minor fixes and improvements\r\n",
+      "merged_at": "2025-11-14T01:32:08Z",
+      "created_at": "2025-11-13T03:58:16Z",
+      "labels": [
+        {
+          "name": "type:release"
+        }
+      ]
+    },
+    {
+      "number": 3371,
+      "title": "Release 35.6.43",
+      "html_url": "https://github.com/KC3Kai/KC3Kai/pull/3371",
+      "body": "⚠️ Extension Manifest V2 has passed away, RiP\r\n\r\n### ⚓️ Fixes & Adjustments\r\n\r\n* Added adaption for KCCP new version (#3369)\r\n* Updated Cookie Hack\r\n* Minor fixes and improvements\r\n",
+      "merged_at": "2025-10-22T12:05:26Z",
+      "created_at": "2025-10-22T11:23:16Z",
+      "labels": [
+        {
+          "name": "type:release"
+        }
+      ]
+    },
+    {
+      "number": 3368,
+      "title": "Hotfix 35.6.42",
+      "html_url": "https://github.com/KC3Kai/KC3Kai/pull/3368",
+      "body": "### ⚓️ Fixes\r\n\r\n* Fixed failure of DMM customizations for release package\r\n",
+      "merged_at": "2025-10-18T13:11:26Z",
+      "created_at": "2025-10-18T12:44:15Z",
+      "labels": [
+        {
+          "name": "type:release"
+        }
+      ]
+    },
+    {
+      "number": 3366,
+      "title": "Release 35.6.41",
+      "html_url": "https://github.com/KC3Kai/KC3Kai/pull/3366",
+      "body": "⚠️ Extension Manifest V2 has passed away, RiP\r\n\r\n### ⚓️ Fixes & Adjustments\r\n\r\n* Fixed issues caused by migration of DMM new frontend and https scheme\r\n* Minor fixes and improvements\r\n",
+      "merged_at": "2025-10-18T11:18:35Z",
+      "created_at": "2025-10-18T09:09:10Z",
+      "labels": [
+        {
+          "name": "type:release"
+        }
+      ]
+    },
+    {
+      "number": 3363,
+      "title": "Release 35.6.40",
+      "html_url": "https://github.com/KC3Kai/KC3Kai/pull/3363",
+      "body": "### ⚠️ Phase-out of Extension Manifest V2\r\n### Google has begun officially rolling out updates which permanently disable use of KC3改 in Chrome, due to changes in [Chrome's extension policy](https://blog.chromium.org/2024/05/manifest-v2-phase-out-begins.html).\r\n### Please visit \"_[Migrating from Webstore](https://github.com/KC3Kai/KC3Kai/wiki/Migrating-from-Webstore)_\" now for instructions on how to continue using KC3改 moving forward.\r\n### It is strongly recommended to make a [Data Backup](../strategy/strategy.html#databackup) now before KC3改 becomes permanently disabled.\r\n\r\n### ⚓️ Fixes & Adjustments\r\n\r\n* Fixed issue caused by game API changes\r\n* Minor fixes and improvements\r\n",
+      "merged_at": "2025-07-02T09:48:54Z",
+      "created_at": "2025-07-01T08:28:28Z",
+      "labels": [
+        {
+          "name": "type:release"
+        }
+      ]
+    },
+    {
+      "number": 3360,
+      "title": "Release 35.6.39",
+      "html_url": "https://github.com/KC3Kai/KC3Kai/pull/3360",
+      "body": "### ⚠️ Phase-out of Extension Manifest V2\r\n### Google has begun officially rolling out updates which permanently disable use of KC3改 in Chrome, due to changes in [Chrome's extension policy](https://blog.chromium.org/2024/05/manifest-v2-phase-out-begins.html).\r\n### Please visit \"_[Migrating from Webstore](https://github.com/KC3Kai/KC3Kai/wiki/Migrating-from-Webstore)_\" now for instructions on how to continue using KC3改 moving forward.\r\n### It is strongly recommended to make a [Data Backup](../strategy/strategy.html#databackup) now before KC3改 becomes permanently disabled.\r\n\r\n### ⚓️ Fixes & Adjustments\r\n\r\n* Minor fixes and improvements\r\n",
+      "merged_at": "2025-06-05T05:27:29Z",
+      "created_at": "2025-06-05T04:25:52Z",
+      "labels": [
+        {
+          "name": "type:release"
+        }
+      ]
+    },
+    {
+      "number": 3357,
+      "title": "Release 35.6.38",
+      "html_url": "https://github.com/KC3Kai/KC3Kai/pull/3357",
+      "body": "### ⚠️ Phase-out of Extension Manifest V2\r\n### Google has begun officially rolling out updates which permanently disable use of KC3改 in Chrome, due to changes in [Chrome's extension policy](https://blog.chromium.org/2024/05/manifest-v2-phase-out-begins.html).\r\n### Please visit \"_[Migrating from Webstore](https://github.com/KC3Kai/KC3Kai/wiki/Migrating-from-Webstore)_\" now for instructions on how to continue using KC3改 moving forward.\r\n### It is strongly recommended to make a [Data Backup](../strategy/strategy.html#databackup) now before KC3改 becomes permanently disabled.\r\n\r\n### ⚓️ Fixes & Adjustments\r\n\r\n* Minor fixes and improvements\r\n",
+      "merged_at": "2025-05-19T14:27:34Z",
+      "created_at": "2025-04-29T05:13:47Z",
+      "labels": [
+        {
+          "name": "type:release"
+        }
+      ]
+    },
+    {
+      "number": 3355,
+      "title": "Release 35.6.37",
+      "html_url": "https://github.com/KC3Kai/KC3Kai/pull/3355",
+      "body": "### ⚠️ Phase-out of Extension Manifest V2\r\n### Google has begun officially rolling out updates which permanently disable use of KC3改 in Chrome, due to changes in [Chrome's extension policy](https://blog.chromium.org/2024/05/manifest-v2-phase-out-begins.html).\r\n### Please visit \"_[Migrating from Webstore](https://github.com/KC3Kai/KC3Kai/wiki/Migrating-from-Webstore)_\" now for instructions on how to continue using KC3改 moving forward.\r\n### It is strongly recommended to make a [Data Backup](../strategy/strategy.html#databackup) now before KC3改 becomes permanently disabled.\r\n\r\n### ⚓️ Fixes & Adjustments\r\n\r\n* Possible to create sharable replay short link by holding Ctrl/Meta key for Sortie/PvP history\r\n  * Note: said replay data will be uploaded to a [storage web service](https://kcrdb.hitomaru.dev/docs) hosted by @HitomaruKonpaku\r\n* Minor fixes and improvements\r\n",
+      "merged_at": "2025-04-20T09:15:39Z",
+      "created_at": "2025-04-20T04:01:41Z",
+      "labels": [
+        {
+          "name": "type:release"
+        }
+      ]
+    },
+    {
+      "number": 3353,
+      "title": "Release 35.6.36",
+      "html_url": "https://github.com/KC3Kai/KC3Kai/pull/3353",
+      "body": "### ⚠️ Phase-out of Extension Manifest V2\r\n### Google has begun officially rolling out updates which permanently disable use of KC3改 in Chrome, due to changes in [Chrome's extension policy](https://blog.chromium.org/2024/05/manifest-v2-phase-out-begins.html).\r\n### Please visit \"_[Migrating from Webstore](https://github.com/KC3Kai/KC3Kai/wiki/Migrating-from-Webstore)_\" now for instructions on how to continue using KC3改 moving forward.\r\n### It is strongly recommended to make a [Data Backup](../strategy/strategy.html#databackup) now before KC3改 becomes permanently disabled.\r\n\r\n### ⚓️ Fixes & Adjustments\r\n\r\n* Updated event EO stuff\r\n* Updated TP tips for E2/E5 landing\r\n* Minor fixes and improvements\r\n",
+      "merged_at": "2025-03-31T14:21:31Z",
+      "created_at": "2025-03-31T06:06:48Z",
+      "labels": [
+        {
+          "name": "type:release"
+        }
+      ]
+    },
+    {
+      "number": 3351,
+      "title": "Release 35.6.35",
+      "html_url": "https://github.com/KC3Kai/KC3Kai/pull/3351",
+      "body": "### ⚠️ Phase-out of Extension Manifest V2\r\n### Google has begun officially rolling out updates which permanently disable use of KC3改 in Chrome, due to changes in [Chrome's extension policy](https://blog.chromium.org/2024/05/manifest-v2-phase-out-begins.html).\r\n### Please visit [THIS LINK](https://github.com/KC3Kai/KC3Kai/wiki/Migrating-from-Webstore) now for instructions on how to continue using KC3改 moving forward.\r\n### It is strongly recommended to make a [Data Backup](../strategy/strategy.html#databackup) now before KC3改 becomes permanently disabled.\r\n\r\n### ⚓️ Fixes & Adjustments\r\n\r\n* Updated event MO stuff\r\n* Minor fixes and improvements\r\n",
+      "merged_at": "2025-03-10T17:02:34Z",
+      "created_at": "2025-03-10T06:43:43Z",
+      "labels": [
+        {
+          "name": "type:release"
+        }
+      ]
+    },
+    {
+      "number": 3349,
+      "title": "Release 35.6.34",
+      "html_url": "https://github.com/KC3Kai/KC3Kai/pull/3349",
+      "body": "### ⚠️ Phase-out of Extension Manifest V2\r\n* KC3改 may stop working in Chrome and/or become unable to receive webstore updates in the near future, due to changes in [Chrome's extension policy](https://blog.chromium.org/2024/05/manifest-v2-phase-out-begins.html).\r\n* Please bookmark [this link](https://github.com/KC3Kai/KC3Kai/wiki/Migrating-from-Webstore) for further updates on how to continue using KC3改 if this happens.\r\n* It is also recommended to make [Data Backups](../strategy/strategy.html#databackup) regularly at this time.\r\n\r\n### ⚓️ Fixes & Adjustments\r\n\r\n* Minor fixes and improvements\r\n",
+      "merged_at": "2025-02-11T04:59:55Z",
+      "created_at": "2025-02-11T02:39:26Z",
+      "labels": [
+        {
+          "name": "type:release"
+        }
+      ]
+    },
+    {
+      "number": 3347,
+      "title": "Release 35.6.33",
+      "html_url": "https://github.com/KC3Kai/KC3Kai/pull/3347",
+      "body": "### ⚠️ Phase-out of Extension Manifest V2\r\n* KC3改 may stop working in Chrome and/or become unable to receive webstore updates in the near future, due to changes in [Chrome's extension policy](https://blog.chromium.org/2024/05/manifest-v2-phase-out-begins.html).\r\n* Please bookmark [this link](https://github.com/KC3Kai/KC3Kai/wiki/Migrating-from-Webstore) for further updates on how to continue using KC3改 if this happens.\r\n* It is also recommended to make [Data Backups](../strategy/strategy.html#databackup) regularly at this time.\r\n\r\n### ⚓️ Fixes & Adjustments\r\n\r\n* Minor fixes and improvements\r\n",
+      "merged_at": "2025-01-21T05:03:55Z",
+      "created_at": "2025-01-18T05:28:06Z",
+      "labels": [
+        {
+          "name": "type:release"
+        }
+      ]
+    }
+  ]
+}

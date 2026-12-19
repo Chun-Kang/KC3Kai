@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  /* global Vue, KC3SettingsHotkeys */
+  /* global Vue, KC3SettingsHotkeys, KC3VueTemplates */
 
   /** Config key prefix of the alert sound types, see `playAlertSound`. */
   const ALERT_TYPE_KEY = "alert_type";
@@ -139,9 +139,9 @@
    * @param {Object} options - component options
    * @returns {Promise<Object>} the options with the template
    */
-  const loadComponent = (url, options) => fetch(url)
-    .then((response) => response.text())
-    .then((template) => Object.assign({}, options, { template }));
+  const loadComponent = (url, options) => Promise.resolve(
+    Object.assign({}, options, { render: KC3VueTemplates.get(url) })
+  );
 
   window.KC3Settings = {
     /** Component name → Promise of its options, filled by components/*.js. */

@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  /* global KC3Strategy2 */
+  /* global KC3Strategy2, KC3VueTemplates */
 
   /** Flowchart root quests. */
   const ROOT_QUEST_IDS = [
@@ -71,25 +71,7 @@
     name: "QuestBranch",
     props: ["node", "hideCompleted"],
     emits: ["track", "toggle", "remove"],
-    template: `
-      <li class="questFlowItem" :class="node.itemClass">
-        <div class="questInfo" :class="node.statusClass" v-show="!(hideCompleted && node.allComplete)">
-          <div class="questTrunk"></div>
-          <div class="questIcon" :class="node.iconClass" @mouseover="openTip" @mouseleave="closeTip">{{ node.code }}</div>
-          <div class="questDesc" :data-qid="node.id">{{ node.desc }}</div>
-          <div class="questTrack" v-if="node.tracking">
-            <div class="questOverride questMinus hover" @click="$emit('track', node.id, -1)">-</div>
-            <div class="questCount" :title="node.tracking.title || null">{{ node.tracking.text }}</div>
-            <div class="questOverride questAdd hover" @click="$emit('track', node.id, 1)">+</div>
-            <div class="questToggle hover" @click="$emit('toggle', node.id)"><img src="../../assets/img/ui/arrow.png" alt="Quest arrow"></div>
-            <div class="questRemove hover" @click="$emit('remove', node.id)"><img src="../../assets/img/ui/sunk.png" alt="Quest removal"></div>
-          </div>
-        </div>
-        <ul class="questChildren" v-if="node.children.length">
-          <quest-branch v-for="child in node.children" :key="child.id" :node="child" :hide-completed="hideCompleted"
-            @track="(id, step) => $emit('track', id, step)" @toggle="(id) => $emit('toggle', id)" @remove="(id) => $emit('remove', id)"></quest-branch>
-        </ul>
-      </li>`,
+    render: KC3VueTemplates.get("components/flowchart/quest-branch.html"),
     methods: {
       openTip(event) {
         $(event.target).next().tooltip("open");
